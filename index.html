@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROGRESS TRACKER - Track Your Progress</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">
+            <span class="theme-icon">🌙</span>
+        </button>
+
+        <!-- Setup Screen -->
+        <section id="setupScreen" class="screen active">
+            <div class="card">
+                <div class="header">
+                    <h1>PROGRESS TRACKER</h1>
+                    <p>Made by Levi Ackerman </p>
+                </div>
+
+                <div class="setup-content">
+                    <label for="questionInput">Number of Questions:</label>
+                    <input 
+                        type="number" 
+                        id="questionInput" 
+                        min="1" 
+                        max="500" 
+                        value="10"
+                        placeholder="Enter number of questions"
+                    >
+                    
+                    <button id="startBtn" class="btn btn-primary btn-large">
+                        Start Tracking
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Question Tracking Screen -->
+        <section id="trackingScreen" class="screen">
+            <div class="card">
+                <!-- Progress Info -->
+                <div class="progress-info">
+                    <span id="questionCounter" class="counter">Question 1 of 10</span>
+                    <span id="progressPercent" class="percent">0%</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+
+                <!-- Main Question Display -->
+                <div class="question-section">
+                    <h2 id="questionLabel" class="question-label">Question 1</h2>
+                    <p class="question-subtitle">Mark your answer below</p>
+                </div>
+
+                <!-- Timer -->
+                <div class="timer-section">
+                    <span id="timer" class="timer">00:00</span>
+                    <p class="timer-label">Time on this question</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="correctBtn" class="btn btn-correct">
+                        <span class="icon">✓</span>
+                        Correct
+                    </button>
+                    <button id="wrongBtn" class="btn btn-wrong">
+                        <span class="icon">✕</span>
+                        Wrong
+                    </button>
+                </div>
+
+                <!-- Feedback -->
+                <div id="feedback" class="feedback" style="display: none;"></div>
+
+                <!-- Control Buttons -->
+                <div class="control-buttons">
+                    <button id="pauseBtn" class="btn btn-secondary">
+                        <span class="icon">⏸</span>
+                        Pause
+                    </button>
+                    <button id="restartTrackingBtn" class="btn btn-outline">
+                        <span class="icon">↺</span>
+                        Restart Quiz
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="resultsScreen" class="screen">
+            <div class="card">
+                <div class="header">
+                    <h1>Quiz Complete! 🎉</h1>
+                    <p>Here's your detailed analysis</p>
+                </div>
+
+                <!-- Summary -->
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span class="label">Total Questions</span>
+                        <span id="summaryTotal" class="value">10</span>
+                    </div>
+                    <div class="summary-item correct">
+                        <span class="label">Correct</span>
+                        <span id="summaryCorrect" class="value">7</span>
+                    </div>
+                    <div class="summary-item wrong">
+                        <span class="label">Wrong</span>
+                        <span id="summaryWrong" class="value">3</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Accuracy</span>
+                        <span id="summaryAccuracy" class="value">70%</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Total Time</span>
+                        <span id="summaryTime" class="value">02:45</span>
+                    </div>
+                </div>
+
+                <!-- Detailed Breakdown -->
+                <div class="breakdown-section">
+                    <h3>Question-by-Question Breakdown</h3>
+                    <div id="breakdownList" class="breakdown-list">
+                        <!-- Items will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Restart Button -->
+                <button id="restartBtn" class="btn btn-primary btn-large">
+                    Restart Quiz
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
